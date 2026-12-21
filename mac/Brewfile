@@ -34,6 +34,7 @@ cask "codex"   # OpenAI Codex CLI
 cask "ghostty" # terminal
 cask "google-chrome"
 cask "firefox"
+cask "adobe-creative-cloud" # then install Lightroom Classic from the Creative Cloud app (needs Adobe sign-in)
 
 # Mac App Store apps (sign in to the App Store first). Find IDs with: mas search <name>
 mas "Magnet", id: 441258766

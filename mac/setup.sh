@@ -83,3 +83,7 @@ if [ ! -d "$HOME/.config/nvim" ]; then
 fi
 
 step "Done. Open a new Ghostty window to load the new shell setup."
+cat <<'MANUAL'
+Manual steps (need your accounts, so no script can do them):
+  - Adobe Creative Cloud: sign in, then install Lightroom Classic from the app.
+MANUAL
