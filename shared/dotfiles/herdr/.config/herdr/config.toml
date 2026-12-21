@@ -36,3 +36,8 @@ close_tab = "prefix+ampersand"
 # Workspaces
 new_workspace = "prefix+n"
 rename_workspace = "prefix+shift+w"
+
+# Agents: Cmd-[ / Cmd-] to jump between agents (no prefix).
+# On macOS this needs Ghostty to pass these keys through: see mac/dotfiles/ghostty.
+previous_agent = "cmd+["
+next_agent = "cmd+]"
