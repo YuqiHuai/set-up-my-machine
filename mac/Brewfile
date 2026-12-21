@@ -29,6 +29,7 @@ cask "font-jetbrains-mono-nerd-font"
 
 # Apps
 cask "claude-code"
+cask "codex"   # OpenAI Codex CLI
 cask "ghostty" # terminal
 cask "google-chrome"
 cask "firefox"
