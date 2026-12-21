@@ -28,7 +28,9 @@ swap_pane_right = "prefix+alt+l"
 last_pane = "prefix+semicolon"
 resize_mode = "prefix+shift+r"
 
-# Tabs (tmux windows): c new, n/p next/previous, 1-9 select (defaults);
-# , rename and & close like tmux.
-rename_tab = "prefix+comma"
+# Tabs (tmux windows): c new, n/p next/previous, 1-9 select (defaults); & close like tmux.
+rename_tab = "prefix+shift+t"
 close_tab = "prefix+ampersand"
+
+# Workspaces
+rename_workspace = "prefix+shift+w"
