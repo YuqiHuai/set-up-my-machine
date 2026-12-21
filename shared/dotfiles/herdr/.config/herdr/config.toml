@@ -1,0 +1,34 @@
+# herdr config: https://herdr.dev
+# Keys follow shared/dotfiles/tmux/.tmux.conf. Validate with: herdr config check
+# Reload a running herdr with prefix+r (or: herdr server reload-config).
+onboarding = false
+
+[keys]
+# Ctrl-a prefix, like tmux. Press it twice to send a literal Ctrl-a (start of line).
+prefix = "ctrl+a"
+
+# Sessions: detach like tmux; reattach by running `herdr` again.
+detach = "prefix+d"
+reload_config = "prefix+r"
+
+# Splits: | side by side, - stacked (tmux: split-window -h / -v)
+split_vertical = ["prefix+|", "prefix+v"]
+split_horizontal = "prefix+minus"
+
+# Panes: hjkl to move (default), HJKL to resize like tmux's `bind -r H resize-pane -L 5`
+resize_pane_left = "prefix+shift+h"
+resize_pane_down = "prefix+shift+j"
+resize_pane_up = "prefix+shift+k"
+resize_pane_right = "prefix+shift+l"
+# Swap panes moves off shift+hjkl; tmux uses { and } for swap-pane.
+swap_pane_left = "prefix+alt+h"
+swap_pane_down = "prefix+alt+j"
+swap_pane_up = "prefix+alt+k"
+swap_pane_right = "prefix+alt+l"
+last_pane = "prefix+semicolon"
+resize_mode = "prefix+shift+r"
+
+# Tabs (tmux windows): c new, n/p next/previous, 1-9 select (defaults);
+# , rename and & close like tmux.
+rename_tab = "prefix+comma"
+close_tab = "prefix+ampersand"
