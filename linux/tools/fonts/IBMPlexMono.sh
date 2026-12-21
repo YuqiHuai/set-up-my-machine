@@ -1,0 +1,2 @@
+FONT_NAME="IBMPlexMono"
+VERSION="v3.4.0"

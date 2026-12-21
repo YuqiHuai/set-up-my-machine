@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# lsdisk — show mounted physical drives: type, device, size, used, free, use%
+set -euo pipefail
+
+{
+    printf "TYPE\tDEVICE\tMOUNT\tSIZE\tUSED\tFREE\tUSE%%\n"
+    # Only real block-device filesystems (skips tmpfs, snap loops, efivarfs, ...)
+    df -h --output=source,target,size,used,avail,pcent 2>/dev/null |
+    awk 'NR > 1 && $1 ~ /^\/dev\/(sd|nvme|vd|mmcblk|hd)/' |
+    while read -r src mnt size used avail pcent; do
+        # Resolve the partition to its parent disk to read the rotational flag
+        dev=$(basename "$(readlink -f "$src")")
+        parent=$(lsblk -no PKNAME "/dev/$dev" 2>/dev/null | head -n1)
+        rota=$(lsblk -dno ROTA "/dev/${parent:-$dev}" 2>/dev/null | tr -d ' ')
+        case "$rota" in
+            1) type=HDD ;;
+            0) type=SSD ;;
+            *) type="?" ;;
+        esac
+        printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\n" "$type" "$src" "$mnt" "$size" "$used" "$avail" "$pcent"
+    done
+} | column -t -s $'\t'

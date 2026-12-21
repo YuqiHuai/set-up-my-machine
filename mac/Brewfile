@@ -1,0 +1,37 @@
+# Everything to install on a new Mac. Add a line here, then run mac/setup.sh.
+# Search for package names with: brew search <name>
+
+# Command-line tools
+brew "mas"     # installs Mac App Store apps
+brew "neovim"
+brew "ripgrep" # used by LazyVim for searching
+brew "fd"      # used by LazyVim for finding files
+brew "zellij"  # terminal multiplexer
+brew "tmux"    # terminal multiplexer
+brew "zoxide"  # smarter cd
+brew "git-lfs" # Git Large File Storage
+brew "gh"      # GitHub CLI
+brew "stow"    # links dotfiles into the home folder
+brew "herdr"   # agent multiplexer TUI
+brew "docker"  # Docker CLI
+brew "colima"  # runs the Docker engine in a lightweight VM (start with: colima start)
+
+# Languages and runtimes
+brew "nvm"     # Node.js version manager
+brew "bun"
+brew "uv"      # Python
+brew "rustup"  # Rust toolchain installer
+cask "miniconda"
+cask "flutter"
+
+# Fonts
+cask "font-jetbrains-mono-nerd-font"
+
+# Apps
+cask "claude-code"
+cask "ghostty" # terminal
+cask "google-chrome"
+cask "firefox"
+
+# Mac App Store apps (sign in to the App Store first). Find IDs with: mas search <name>
+mas "Magnet", id: 441258766

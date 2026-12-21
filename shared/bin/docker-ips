@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# List every Docker container (running or stopped) with its IP address.
+set -euo pipefail
+
+ids="$(docker ps -aq)"
+if [ -z "$ids" ]; then
+  echo "No containers."
+  exit 0
+fi
+
+# shellcheck disable=SC2086 # split the ids into separate arguments
+docker inspect $ids \
+  --format '{{.Name}} {{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' |
+  sed 's#^/##' |
+  sort |
+  column -t

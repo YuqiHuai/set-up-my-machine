@@ -1,0 +1,2 @@
+FONT_NAME="Meslo"
+VERSION="v3.4.0"

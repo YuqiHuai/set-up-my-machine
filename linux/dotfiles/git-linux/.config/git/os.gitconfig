@@ -1,0 +1,3 @@
+# Linux: store Git credentials in ~/.git-credentials (plain text)
+[credential]
+	helper = store

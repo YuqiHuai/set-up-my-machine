@@ -1,0 +1,3 @@
+# macOS: store Git credentials in the Keychain
+[credential]
+	helper = osxkeychain
