@@ -8,5 +8,8 @@ NVM_SH="/opt/homebrew/opt/nvm/nvm.sh"
 [[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ]] && source "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
 CONDA_ROOT="/opt/homebrew/Caskroom/miniconda/base"
 
+# Short name for this Mac in herdr's agents panel (see ~/.zshrc)
+HERDR_HOST_LABEL="LC"
+
 # Clipboard
 alias clip="pbcopy"

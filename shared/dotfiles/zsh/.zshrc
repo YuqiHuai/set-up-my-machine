@@ -60,3 +60,9 @@ setopt histignorealldups
 
 # Machine-specific settings and secrets (not in the repo)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# herdr: label this pane with the machine's short name ($host token in the agents panel).
+# HERDR_HOST_LABEL is set per OS in os.zsh (or in ~/.zshrc.local); no label, no report.
+if [[ -n "${HERDR_PANE_ID:-}" && -n "${HERDR_HOST_LABEL:-}" ]] && (( $+commands[herdr] )); then
+  herdr pane report-metadata "$HERDR_PANE_ID" --source localhost --token "host=$HERDR_HOST_LABEL" >/dev/null 2>&1 &!
+fi
