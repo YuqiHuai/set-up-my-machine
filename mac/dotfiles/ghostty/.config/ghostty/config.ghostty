@@ -1,7 +1,0 @@
-# Ghostty config: https://ghostty.org/docs/config
-# Validate with: ghostty +validate-config. Reload in Ghostty with Cmd-Shift-, .
-
-# Pass Cmd-[ and Cmd-] through to herdr (next/previous agent) instead of
-# switching Ghostty splits. Ghostty tabs stay on Cmd-Shift-[ and Cmd-Shift-].
-keybind = super+[=unbind
-keybind = super+]=unbind

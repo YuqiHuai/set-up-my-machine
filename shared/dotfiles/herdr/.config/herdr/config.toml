@@ -28,8 +28,12 @@ swap_pane_right = "prefix+alt+l"
 last_pane = "prefix+semicolon"
 resize_mode = "prefix+shift+r"
 
-# Tabs (tmux windows): c new, ] next, p previous, 1-9 select; & close like tmux.
-next_tab = "prefix+]"
+# Copy mode on y (yank); [ is previous agent.
+copy_mode = "prefix+y"
+
+# Tabs (tmux windows): c new, p previous, 1-9 select; & close like tmux.
+# No next-tab key: n is new workspace and ] is next agent.
+next_tab = []
 rename_tab = "prefix+shift+t"
 close_tab = "prefix+ampersand"
 
@@ -37,7 +41,6 @@ close_tab = "prefix+ampersand"
 new_workspace = "prefix+n"
 rename_workspace = "prefix+shift+w"
 
-# Agents: Cmd-[ / Cmd-] to jump between agents (no prefix).
-# On macOS this needs Ghostty to pass these keys through: see mac/dotfiles/ghostty.
-previous_agent = "cmd+["
-next_agent = "cmd+]"
+# Agents: [ / ] jump to the previous/next agent.
+previous_agent = "prefix+["
+next_agent = "prefix+]"
