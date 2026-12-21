@@ -3,6 +3,13 @@
 # Reload a running herdr with prefix+r (or: herdr server reload-config).
 onboarding = false
 
+# Agents panel: one line per agent, without the agent program's name
+# (default adds a second row with ["agent"]: Claude, Codex, agy, ...).
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", "machine", "workspace", "tab"],
+]
+
 [keys]
 # Ctrl-a prefix, like tmux. Press it twice to send a literal Ctrl-a (start of line).
 prefix = "ctrl+a"
