@@ -13,6 +13,7 @@ brew "git-lfs" # Git Large File Storage
 brew "gh"      # GitHub CLI
 brew "stow"    # links dotfiles into the home folder
 brew "herdr"   # agent multiplexer TUI
+brew "ffmpeg"  # audio/video conversion
 brew "docker"  # Docker CLI
 brew "colima"  # runs the Docker engine in a lightweight VM (start with: colima start)
 

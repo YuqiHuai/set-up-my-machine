@@ -22,7 +22,7 @@ Keep the clone: dotfiles, scripts and skills are symlinked into it.
 | `mac/setup.sh` | The Mac setup. Safe to re-run; skips what is already done. |
 | `mac/Brewfile` | Every Mac package: CLI tools (`brew`), apps and fonts (`cask`), App Store apps (`mas`). |
 | `mac/dotfiles/<pkg>/` | Mac-only dotfiles, e.g. `~/.config/zsh/os.zsh`, `~/.config/git/os.gitconfig`. |
-| `shared/dotfiles/<pkg>/` | Dotfiles shared with Linux: zsh, git, tmux, zellij. |
+| `shared/dotfiles/<pkg>/` | Dotfiles shared with Linux: zsh, git, tmux, zellij, herdr (`~/.config/herdr/config.toml`). |
 | `shared/bin/` | Personal scripts shared with Linux, linked into `~/.local/bin`. |
 | `shared/link.sh` | Links dotfiles (GNU Stow), scripts and skills. Called by `mac/setup.sh`. |
 
@@ -42,6 +42,13 @@ Commands that need a password (`sudo`) or a real terminal fail from an agent she
 - Casks that write outside `/Applications` or need `sudo` (e.g. adopting an app installed from a DMG: `brew install --cask --adopt <cask>`).
 - "Operation not permitted" even with `sudo` on an app: macOS App Management protection. The user enables Ghostty in System Settings → Privacy & Security → App Management, restarts Ghostty, and retries.
 - `gh auth login` (interactive).
+- `herdr machine add <user>@<host> --label <name>`: herdr asks before installing its server on the remote machine.
+
+## herdr
+
+- Config: `shared/dotfiles/herdr/.config/herdr/config.toml` (tmux-style keys with the `Ctrl-a` prefix). Validate with `herdr config check`, apply with `herdr server reload-config`. Avoid keys used by Ghostty (`Cmd-…`) and Magnet (`Ctrl-Option-…`).
+- The agents sidebar shows `state · machine · workspace · tab`. This Mac shows as `LC`: each zsh in a herdr pane reports `HERDR_HOST_LABEL` (set in `mac/dotfiles/zsh-mac/.config/zsh/os.zsh`) as the `$host` pane token, and herdr's built-in `Local` label is hidden. Remote machines show their herdr machine label instead.
+- To test a remote machine without a server, use the `setup-my-linux` skill's test container (`linux/scripts/test-bootstrap.sh --agent`) and add it with `herdr machine add ssh://tester@localhost:2222 --label DK`.
 
 ## Make a change
 

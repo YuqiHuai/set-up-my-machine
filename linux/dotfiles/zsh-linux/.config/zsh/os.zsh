@@ -16,14 +16,5 @@ CONDA_ROOT="$HOME/miniconda3"
 # Flutter SDK
 export PATH="$HOME/development/flutter/bin:$PATH"
 
-# bun completions (bun's installer)
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-
-# eza is installed by tools/system/eza.sh
-command -v eza >/dev/null && alias ls="eza --icons"
-
-# WezTerm from Flatpak
-alias wezterm='flatpak run org.wezfurlong.wezterm'
-
 # Clipboard
 alias clip="xclip -sel clip"

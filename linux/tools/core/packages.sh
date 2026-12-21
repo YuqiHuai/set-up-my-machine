@@ -15,6 +15,9 @@ sudo apt-get install -y \
     build-essential \
     curl \
     git \
+    git-lfs \
+    gh \
+    tmux \
     wget \
     unzip \
     ca-certificates \

@@ -3,14 +3,18 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 INSTALL_DESKTOP=0
+AGENT_ONLY=0
 ADOPT_DOTFILES=0
 INSTALL_MODE="symlink"
 
 usage() {
   cat <<USAGE
-Usage: linux/install.sh [--desktop] [--one-shot] [--adopt-dotfiles]
+Usage: linux/install.sh [--agent | --desktop] [--one-shot] [--adopt-dotfiles]
 
 Options:
+  --agent           Light setup for a remote agent machine: core packages, zsh and shell
+                    tools, Claude Code, Codex, herdr, and dotfiles. Skips tools/system,
+                    tools/languages, tools/editors, fonts and desktop apps.
   --desktop         Also run optional local workstation app installers from tools/desktop.
   --one-shot        Copy dotfiles and bin scripts so this repo can be removed later.
   --adopt-dotfiles  Adopt existing dotfiles into this repo before restowing.
@@ -20,6 +24,9 @@ USAGE
 
 for arg in "$@"; do
   case "$arg" in
+    --agent)
+      AGENT_ONLY=1
+      ;;
     --desktop)
       INSTALL_DESKTOP=1
       ;;
@@ -40,6 +47,11 @@ for arg in "$@"; do
       ;;
   esac
 done
+
+if [ "$AGENT_ONLY" -eq 1 ] && [ "$INSTALL_DESKTOP" -eq 1 ]; then
+  echo "--agent cannot be combined with --desktop" >&2
+  exit 1
+fi
 
 if [ "$INSTALL_MODE" = "copy" ] && [ "$ADOPT_DOTFILES" -eq 1 ]; then
   echo "--adopt-dotfiles cannot be combined with --one-shot" >&2
@@ -84,9 +96,11 @@ echo "Installing base packages..."
 bash "$ROOT/tools/core/packages.sh"
 
 # ------------------------------------------------
-# System tools
+# System tools (full setup only)
 # ------------------------------------------------
-run_scripts "system tools" "$ROOT/tools/system"
+if [ "$AGENT_ONLY" -eq 0 ]; then
+  run_scripts "system tools" "$ROOT/tools/system"
+fi
 
 # ------------------------------------------------
 # Shell tools
@@ -102,45 +116,52 @@ fi
 
 run_scripts "remaining shell tools" "$ROOT/tools/shell" "zsh.sh"
 
-# ------------------------------------------------
-# Languages
-# ------------------------------------------------
-echo
-echo "Installing language tools..."
+if [ "$AGENT_ONLY" -eq 0 ]; then
+  # ------------------------------------------------
+  # Languages
+  # ------------------------------------------------
+  echo
+  echo "Installing language tools..."
 
-# Ensure Python dependencies are available before Python-based installers.
-if [ -f "$ROOT/tools/languages/python.sh" ]; then
-  echo "Running python.sh"
-  bash "$ROOT/tools/languages/python.sh"
+  # Ensure Python dependencies are available before Python-based installers.
+  if [ -f "$ROOT/tools/languages/python.sh" ]; then
+    echo "Running python.sh"
+    bash "$ROOT/tools/languages/python.sh"
+  fi
+
+  run_scripts "remaining language tools" "$ROOT/tools/languages" "python.sh"
+
+  # ------------------------------------------------
+  # Editors
+  # ------------------------------------------------
+  run_scripts "editors" "$ROOT/tools/editors"
+
+  # ------------------------------------------------
+  # Fonts
+  # ------------------------------------------------
+  echo
+  echo "Installing fonts..."
+  if [ -d "$ROOT/tools/fonts" ]; then
+    for font in "$ROOT/tools/fonts/"*.sh; do
+      echo "Installing font $(basename "$font")"
+      bash "$ROOT/tools/install_font.sh" "$font"
+    done
+  fi
 fi
 
-run_scripts "remaining language tools" "$ROOT/tools/languages" "python.sh"
-
 # ------------------------------------------------
-# Editors
+# AI agents: Claude Code, Codex, herdr
 # ------------------------------------------------
-run_scripts "editors" "$ROOT/tools/editors"
-
-# ------------------------------------------------
-# Fonts
-# ------------------------------------------------
-echo
-echo "Installing fonts..."
-if [ -d "$ROOT/tools/fonts" ]; then
-  for font in "$ROOT/tools/fonts/"*.sh; do
-    echo "Installing font $(basename "$font")"
-    bash "$ROOT/tools/install_font.sh" "$font"
-  done
-fi
+run_scripts "AI agent tools" "$ROOT/tools/agents"
 
 # ------------------------------------------------
 # Desktop apps
 # ------------------------------------------------
 if [ "$INSTALL_DESKTOP" -eq 1 ]; then
   run_scripts "desktop apps" "$ROOT/tools/desktop"
-else
+elif [ "$AGENT_ONLY" -eq 0 ]; then
   echo
-  echo "Skipping desktop apps. Run ./install.sh --desktop to include tools/desktop."
+  echo "Skipping desktop apps. Run linux/install.sh --desktop to include tools/desktop."
 fi
 
 # ------------------------------------------------
