@@ -1,6 +1,9 @@
 # Everything to install on a new Mac. Add a line here, then run mac/setup.sh.
 # Search for package names with: brew search <name>
 
+# Third-party taps
+tap "stablyai/orca"
+
 # Command-line tools
 brew "mas"     # installs Mac App Store apps
 brew "neovim"
@@ -32,6 +35,7 @@ cask "font-jetbrains-mono-nerd-font"
 cask "claude-code"
 cask "codex"   # OpenAI Codex CLI
 cask "antigravity-cli" # Google Antigravity CLI (agy)
+cask "stablyai/orca/orca" # Orca: runs coding agents in parallel worktrees (orca.dev)
 cask "ghostty" # terminal
 cask "google-chrome"
 cask "firefox"
