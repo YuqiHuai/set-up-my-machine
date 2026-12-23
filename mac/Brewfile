@@ -31,6 +31,7 @@ cask "font-jetbrains-mono-nerd-font"
 # Apps
 cask "claude-code"
 cask "codex"   # OpenAI Codex CLI
+cask "antigravity-cli" # Google Antigravity CLI (agy)
 cask "ghostty" # terminal
 cask "google-chrome"
 cask "firefox"
